@@ -93,6 +93,11 @@ main {
     margin: 0;
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 10px;
+}
+
+.lista-digimons {
+    border-radius: 50px;
 }
 
 .card.hidden {
