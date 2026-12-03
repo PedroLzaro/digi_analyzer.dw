@@ -14,6 +14,9 @@
 
     <header>
         <h1>Digi Analyzer</h1>
+        <div class="logo">
+            <img src="./digi_analyzer/assets/images/logo digimon.png" alt="Logo Digimon">
+        </div>
     </header>
 
    <div class="pesquisa">
@@ -24,8 +27,35 @@
     <div class="ordenacao">
         <button id="ordenar-nome" type="button">Ordenar por nome</button>
         <button id="ordenar-id" type="button">Ordenar por ID</button>
+        <button id="ordenar-release" type="button">Ordenar por lançamento</button>
     </div>
 </div>
+
+    <section class="filtros" aria-label="Filtros">
+        <div class="filtro">
+            <label for="filtro-nivel">Nível</label>
+            <select id="filtro-nivel">
+                <option value="">Todos</option>
+            </select>
+        </div>
+
+        <div class="filtro">
+            <label for="filtro-tipo">Tipo</label>
+            <select id="filtro-tipo">
+                <option value="">Todos</option>
+            </select>
+        </div>
+
+        <div class="filtro">
+            <label for="filtro-atributo">Atributo</label>
+            <select id="filtro-atributo">
+                <option value="">Todos</option>
+            </select>
+        </div>
+
+        <button id="limpar-filtros" type="button">Limpar filtros</button>
+        <button id="aleatorio-lista" type="button">Me surpreenda</button>
+    </section>
 
     <main class="lista-digimons" aria-label="Lista de Digimons">
         <a href="" class="card">

@@ -26,6 +26,7 @@ header h1 {
 
 /* Logo */
 .logo {
+    flex: 0 0 auto;
     width: 120px;
     height: 50px;
     border: 2px solid white;
@@ -140,10 +141,17 @@ main {
 
 @media (max-width: 780px) {
     header {
-        flex-wrap: wrap;
-        justify-content: center;
+        justify-content: space-between;
         padding: 16px 20px;
-        text-align: center;
+    }
+
+    header h1 {
+        font-size: clamp(18px, 5vw, 28px);
+    }
+
+    .logo {
+        width: 90px;
+        height: 42px;
     }
 
     .pesquisa {
@@ -171,6 +179,7 @@ main {
 
 .ordenacao {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     margin-top: 10px;
 }
@@ -222,4 +231,147 @@ main {
 #numero-pagina {
     font-size: 16px;
     font-weight: bold;
+}
+
+
+/* Botão de ordenação ativo */
+.ordenacao button.ativo {
+    background-color: #0f3a63;
+    box-shadow: inset 0 -3px 0 #7fb5e6;
+}
+
+.ordenacao button:focus-visible,
+.paginacao button:focus-visible,
+.filtros button:focus-visible,
+.filtros select:focus-visible,
+.card:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+/* Filtros */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+    width: 90%;
+    margin: 0 0 20px 5%;
+}
+
+.filtro {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.filtro label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.filtro select {
+    min-width: 170px;
+    height: 40px;
+    padding: 0 10px;
+    border: 2px solid #9ca3af;
+    border-radius: 8px;
+    background-color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.filtro select:hover:not(:disabled),
+.filtro select:focus {
+    border-color: #2563a6;
+}
+
+.filtro select:disabled {
+    background-color: #e5e7eb;
+    cursor: not-allowed;
+}
+
+.filtros button {
+    height: 40px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563a6;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.filtros button:hover {
+    background-color: #174b80;
+}
+
+#aleatorio-lista {
+    background-color: #b45309;
+}
+
+#aleatorio-lista:hover {
+    background-color: #92400e;
+}
+
+/* Linha extra do card (nível / lançamento) */
+.card .info-extra {
+    margin-top: 0;
+    font-size: 13px;
+    color: #475569;
+}
+
+/* Carregando e erro */
+.spinner {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    vertical-align: -3px;
+    border: 3px solid #cbd5e1;
+    border-top-color: #2563a6;
+    border-radius: 50%;
+    animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.empty-state.erro {
+    border-color: #dc2626;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.tentar-novamente {
+    display: block;
+    margin: 14px auto 0;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background-color: #2563a6;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.tentar-novamente:hover {
+    background-color: #174b80;
+}
+
+@media (max-width: 780px) {
+    .filtros {
+        width: min(90%, 350px);
+        margin: 0 auto 20px;
+    }
+
+    .filtro,
+    .filtro select,
+    .filtros button {
+        width: 100%;
+    }
 }

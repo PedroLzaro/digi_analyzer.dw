@@ -203,3 +203,42 @@
         padding: 20px;
     }
 }
+
+
+/* Mensagens de carregamento e erro */
+.status-detalhe {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-left: 5px solid #2563a6;
+    background: #fff;
+    color: #174e7c;
+    font-weight: 700;
+}
+
+.status-detalhe[hidden] {
+    display: none;
+}
+
+.status-detalhe.erro {
+    border-left-color: #dc2626;
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.perfil-digimon {
+    transition: opacity 0.2s ease;
+}
+
+.perfil-digimon.carregando {
+    opacity: 0.45;
+}
+
+.navegacao-digimon button:focus-visible,
+.voltar:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 2px;
+}
+
+.navegacao-digimon button:disabled {
+    opacity: 0.5;
+}

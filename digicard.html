@@ -26,6 +26,8 @@
             <button id="digimon-proximo" type="button">Próximo &rarr;</button>
         </nav>
 
+        <p id="status-detalhe" class="status-detalhe" role="status" aria-live="polite" hidden></p>
+
         <article class="perfil-digimon" aria-live="polite">
             <div class="perfil-imagem">
                 <img id="imagem-digimon" src="" alt="Botamon, ID 001">
@@ -37,29 +39,37 @@
                 <p class="resumo" id="resumo-digimon"></p>
 
                 <section class="informacoes" aria-labelledby="titulo-informacoes">
-                    <h3 id="titulo-informacoes"></h3>
+                    <h3 id="titulo-informacoes">Informações</h3>
                     <dl>
                         <div>
-                            <dt></dt>
+                            <dt>Nível</dt>
                             <dd id="nivel-digimon"></dd>
                         </div>
                         <div>
-                            <dt></dt>
+                            <dt>Tipo</dt>
                             <dd id="tipo-digimon"></dd>
                         </div>
                         <div>
-                            <dt></dt>
+                            <dt>Atributo</dt>
+                            <dd id="atributo-digimon"></dd>
+                        </div>
+                        <div>
+                            <dt>Áreas</dt>
                             <dd id="field-digimon"></dd>
                         </div>
+                        <div>
+                            <dt>Lançamento</dt>
+                            <dd id="release-digimon"></dd>
+                        </div>
                     </dl>
-                    <h3 class="titulo-habilidades"></h3>
+                    <h3 class="titulo-habilidades">Habilidades</h3>
                     <dl id="habilidades-digimon"></dl>
                 </section>
             </div>
         </article>
 
         <section class="descricao" aria-labelledby="titulo-descricao">
-            <h2 id="titulo-descricao"></h2>
+            <h2 id="titulo-descricao">Descrição</h2>
             <p id="descricao-digimon"></p>
         </section>
     </main>
