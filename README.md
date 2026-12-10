@@ -4,13 +4,13 @@ Site de consulta de Digimons (a "Pokédex" do mundo Digimon), feito só com HTML
 Os dados vêm da API https://digi-api.com/.
 
 ## Como usar
-Abra o `index.html` no navegador (ou use a extensão Live Server do VS Code).
+Abra o `html/index.html` no navegador (ou use a extensão Live Server do VS Code).
 
 ## Funcionalidades
 - Lista paginada de Digimons, com busca por **nome** ou **ID**
 - Página de detalhe com nível, tipo, atributo, áreas, lançamento, habilidades e descrição
 - **Anterior / Próximo** e **Me surpreenda** (aleatório) na página de detalhe; "Me surpreenda" também na lista
-- **Ordenação** por nome, ID e lançamento (clicar de novo inverte a direção)
+- **Ordenação** por nome, ID, nível e lançamento (clicar de novo inverte a direção)
 - **Filtros** por nível, tipo e atributo (combináveis entre si e com a busca)
 - Estado de carregamento e tratamento de erros (sem internet, erro da API, Digimon não encontrado)
 

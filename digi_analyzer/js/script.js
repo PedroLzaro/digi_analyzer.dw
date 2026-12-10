@@ -1,6 +1,6 @@
 // =====================================================
 // Digi Analyzer - script.js
-// Funciona nas duas páginas: index.html (lista) e digicard.html (detalhe)
+// Funciona nas duas páginas dentro de html/: index.html (lista) e digicard.html (detalhe)
 // =====================================================
 
 const API_URL = "https://digi-api.com/api/v1";
@@ -11,6 +11,7 @@ const listaDigimons = document.querySelector(".lista-digimons");
 
 const botaoOrdenarNome = document.querySelector("#ordenar-nome");
 const botaoOrdenarId = document.querySelector("#ordenar-id");
+const botaoOrdenarNivel = document.querySelector("#ordenar-nivel");
 const botaoOrdenarRelease = document.querySelector("#ordenar-release");
 
 const selectNivel = document.querySelector("#filtro-nivel");
@@ -344,7 +345,7 @@ let buscando = false;
 // Guarda na memória os Digimons carregados atualmente
 let digimonsAtuais = [];
 
-// Ordenação: "id", "nome" ou "release" (1 = crescente, -1 = decrescente)
+// Ordenação: "id", "nome", "nivel" ou "release" (1 = crescente, -1 = decrescente)
 let criterioOrdenacao = "id";
 let direcaoOrdenacao = 1;
 
@@ -541,6 +542,16 @@ function valorRelease(digimon) {
     return Number(partes[1]) * 10000 + Number(partes[2] || 0) * 100 + Number(partes[3] || 0);
 }
 
+function valorNivel(digimon) {
+    const niveis = cacheDetalhes.get(digimon.id)?.niveis || [];
+
+    if (niveis.length === 0) {
+        return null;
+    }
+
+    return Math.min(...niveis.map(ordemDoNivelPeloNome));
+}
+
 
 // ---------- Ordenação ----------
 
@@ -566,6 +577,8 @@ function compararDigimons(a, b) {
 
     if (criterioOrdenacao === "nome") {
         resultado = a.name.localeCompare(b.name) * direcaoOrdenacao;
+    } else if (criterioOrdenacao === "nivel") {
+        resultado = compararNumeros(valorNivel(a), valorNivel(b));
     } else if (criterioOrdenacao === "release") {
         resultado = compararNumeros(valorRelease(a), valorRelease(b));
     } else {
@@ -585,6 +598,8 @@ async function prepararOrdenacao(lista, cancelado) {
 
         if (criterio === "release") {
             await garantirDetalhes(lista, cancelado);
+        } else if (criterio === "nivel") {
+            await garantirDetalhes(lista, cancelado);
         }
     } while (criterio !== criterioOrdenacao && !cancelado());
 }
@@ -593,6 +608,7 @@ function atualizarBotoesOrdenacao() {
     const botoes = {
         id: [botaoOrdenarId, "Ordenar por ID"],
         nome: [botaoOrdenarNome, "Ordenar por nome"],
+        nivel: [botaoOrdenarNivel, "Ordenar por nível"],
         release: [botaoOrdenarRelease, "Ordenar por lançamento"]
     };
 
@@ -661,8 +677,13 @@ function obterImagemDigimon(digimon) {
     return digimon.images?.[0]?.href || digimon.image || "";
 }
 
-// Linha extra no card que mostra o lançamento usado na ordenação
+// Linha extra no card que mostra os dados usados na ordenação
 function textoExtraDoCard(digimon) {
+    if (criterioOrdenacao === "nivel") {
+        const niveis = cacheDetalhes.get(digimon.id)?.niveis;
+        return niveis?.length ? `Nível: ${niveis.join(", ")}` : "";
+    }
+
     if (criterioOrdenacao === "release") {
         const release = cacheDetalhes.get(digimon.id)?.release;
         return release ? `Lançamento: ${release}` : "";
@@ -1037,6 +1058,10 @@ if (botaoOrdenarNome) {
 
 if (botaoOrdenarId) {
     botaoOrdenarId.addEventListener("click", () => ordenarPor("id"));
+}
+
+if (botaoOrdenarNivel) {
+    botaoOrdenarNivel.addEventListener("click", () => ordenarPor("nivel"));
 }
 
 if (botaoOrdenarRelease) {
