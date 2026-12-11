@@ -3,7 +3,7 @@
 Rafael Victor Cabral de Azevêdo
 Pedro Lázaro de Araújo Dantas
 Vinícius Morais de Araújo
-
+Reylton de Lira Tavares
 ## site:
 
 Site de consulta de Digimons (a "Pokédex" do mundo Digimon), feito só com HTML, CSS e JavaScript.
