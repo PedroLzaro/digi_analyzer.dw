@@ -1,10 +1,16 @@
 # Digi Analyzer
+## Integrantes:
+Rafael Victor Cabral de Azevêdo
+Pedro Lázaro de Araújo Dantas
+Vinícius Morais de Araújo
+
+## site:
 
 Site de consulta de Digimons (a "Pokédex" do mundo Digimon), feito só com HTML, CSS e JavaScript.
 Os dados vêm da API https://digi-api.com/.
 
 ## Como usar
-Abra o `html/index.html` no navegador (ou use a extensão Live Server do VS Code).
+Abra o `html/index.html` no navegador.
 
 ## Funcionalidades
 - Lista paginada de Digimons, com busca por **nome** ou **ID**
